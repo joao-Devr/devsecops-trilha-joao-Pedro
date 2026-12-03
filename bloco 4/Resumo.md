@@ -7,6 +7,8 @@
 
 ---
 
+
+
 ## 1. Visão geral da pipeline
 
 A pipeline roda no GitHub Actions a cada push e a cada pull request. Três verificações de segurança (gates) rodam em paralelo e, só se todas passarem, o deploy no Render é disparado, e apenas em push na branch main.
