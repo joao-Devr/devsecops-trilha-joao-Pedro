@@ -19,7 +19,7 @@ jobs:
           node-version: '24.x'
 
       - name: Instalar dependências
-        working-directory: app/app-student
+        working-directory: app/
         run: npm install
 
       - name: Configurar Python para o Semgrep
@@ -30,9 +30,9 @@ jobs:
       - name: Instalar Semgrep
         run: pip install semgrep
 
-      - name: Executar Semgrep na pasta app/app-student
+      - name: Executar Semgrep na pasta app/
         # A flag --error obriga a pipeline a falhar (ficar vermelha) se encontrar um problema
-        run: semgrep scan --error --config auto app/app-student/
+        run: semgrep scan --error --config auto app/
       
   gitleaks:  # este é o job que vai rodar o Gitleaks para escanear segredos no repositório
     name: Gitleaks Secrets Scan 
@@ -59,7 +59,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t my-app-image:latest ./app/app-student
+          docker build -t my-app-image:latest ./app/
 
       - name: Trivy (tabela no log)
         uses: aquasecurity/trivy-action@v0.36.0
